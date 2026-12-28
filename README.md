@@ -1,6 +1,6 @@
-# ADO Utils
+# ADO Utils v0.1.3
 
-ADO Utils is a binary mod for **A Dance of Fire and Ice** that groups gameplay helpers, overlays, performance information, and a customizable Key Viewer in one Unity Mod Manager entry.
+ADO Utils brings 17 modules for **A Dance of Fire and Ice** into one Unity Mod Manager entry. Choose Vietnamese or English, or add a translation in JSON.
 
 ## Installation
 
@@ -10,7 +10,7 @@ Requires A Dance of Fire and Ice on Windows and Unity Mod Manager 0.22.0 or newe
 2. Install the ZIP with Unity Mod Manager, or extract `ADOUtils.dll` and `Info.json` into `A Dance of Fire and Ice/Mods/ADOUtils`.
 3. Launch the game and open ADO Utils in Unity Mod Manager to enable or configure modules.
 
-The release ZIP contains `ADOUtils.dll` and `Info.json`. Install only that package; no separate module DLLs are required.
+No separate module DLLs or language packs are required. Enable a module and click the arrow beside its name to open its settings, if available.
 
 ## Modules
 
@@ -25,25 +25,48 @@ The release ZIP contains `ADOUtils.dll` and `Info.json`. Install only that packa
 - **Disable Planet Ring** — keeps planet rings hidden.
 - **Disable VFX** — skips selected level effects, including particles, flash, filters, screen effects, and framerate changes. Set Particle uses Stop and Clear.
 - **FixWinShift** — reports left and right Shift input independently on Windows.
-- **Key Viewer** — customize displayed keys, appearance, counters, and input. Profiles support import and export; Key Limit restricts gameplay input to registered keys. Background, outline, text, and rain support Gradient and RGB effects with Fixed or Cycle modes.
-- **Performance** — display FPS, CPU/GPU usage, RAM, and GPU VRAM with configurable layout and position.
-- **Progress Displayer** — shows progress as `Progress: start% - current%`, with optional Accuracy, X-Accuracy, and Combo. Text format, position, size, alignment, and decimal places are configurable.
+- **Key Viewer** — customize displayed keys, appearance, counters, and input. Profiles support import and export; Key Limit restricts gameplay input to registered keys. Use a connected outline or apply fixed or cycling gradients and RGB effects to the background, outline, text, and key rain.
+- **Performance** — shows FPS and resource usage for the game process. CPU is relative to all logical processors. GPU reports the busiest engine, RAM the working set, and VRAM dedicated graphics memory. `N/A` means a sample is pending or unavailable.
+- **Progress Displayer** — shows progress as `Progress: {start}% - {current}%`, with optional Accuracy, X-Accuracy, and Combo. Text format, position, size, alignment, and decimal places are configurable.
 - **Show BPM** — displays Tile BPM, Real BPM, KPS, Real KPS, and upcoming BPM changes with configurable formats and layout.
 - **Timing Window Scale** — shows the current timing-window scale during a level with configurable text and layout.
 - **YouTubeStream Support** — supports levels that require YouTubeStream.
 
 ## Automatic updates
 
-When the game starts, ADO Utils checks GitHub for a newer stable release and downloads it in the background. Checking or downloading never installs the update or closes the game.
+ADO Utils checks for stable releases at startup and downloads newer versions in the background. To install one, select **Update and restart game** (**Cập nhật và khởi động lại game**). Drafts and prereleases are skipped. See [Automatic Updates](AUTO-UPDATE.md) for installation and recovery steps.
 
-To install a downloaded update, open ADO Utils settings and select **Cập nhật và khởi động lại game**. The game closes, installs the update, and restarts. Module settings and Key Viewer profiles are preserved. If automatic installation is unavailable, download the latest release and install it with Unity Mod Manager.
+## Settings and Key Viewer profiles
 
-Automatic installation currently supports Windows. See [Automatic Updates](AUTO-UPDATE.md) for details.
+ADO Utils saves settings in the mod folder. When updating manually, replace only `ADOUtils.dll` and `Info.json`.
 
-## Settings
+| File or folder | Contents |
+| --- | --- |
+| `ADOUtils.settings.json` | General settings, including the selected language |
+| `*.settings.json` | Module settings, such as `performance.settings.json` |
+| `keyviewer.settings.json` | Profile names, filenames, and selected index |
+| `KeyViewerProfiles/` | One JSON file per profile |
+| `Languages.json` | Language names and translations |
 
-Settings are saved as JSON beside the mod. Each module has its own settings file; for example, `keyviewer.settings.json` stores Key Viewer profiles, `performance.settings.json` stores performance options, and `progress-displayer.settings.json` stores Progress Displayer options. Keep these files when manually replacing the mod if you want to retain your settings and profiles.
+In **Key Viewer**, use **Export Profile** to share the selected profile. **Import Profile** adds a copy and selects it. When loading an older combined settings file, ADO Utils saves `keyviewer.settings.json.legacy.bak` before splitting the profiles. To back up all profiles, keep both the index and the profile folder.
 
-## Releases
+## Languages
 
-ADO Utils is distributed as a compiled mod package. Each stable GitHub Release includes `ADOUtils.zip`, containing `ADOUtils.dll` and `Info.json`. Its release tag uses the same version as `Info.json`, for example `v0.1.1`.
+Choose **Ngôn ngữ / Language** at the top of the mod settings. Vietnamese is the default. Select **English** to switch immediately. ADO Utils creates `Languages.json` beside `ADOUtils.dll` on first launch. The selected code is saved in `ADOUtils.settings.json`.
+
+To add a language, copy the `en` entry under a new code in `Languages.json`. Change `name` and the values inside `strings`. Keep the English keys and placeholders such as `{0}`, `{value}`, `{start}` and `{current}` intact. This minimal file adds French alongside the built-in languages. If you already have custom translations, merge the `fr` entry into the existing top-level object:
+
+```json
+{
+  "fr": {
+    "name": "Français",
+    "strings": {
+      "Language": "Langue",
+      "Performance": "Performances",
+      "Apply": "Appliquer"
+    }
+  }
+}
+```
+
+Save as UTF-8, then reopen the settings or click **Tải lại ngôn ngữ / Reload languages**. Missing translations use English. Invalid JSON leaves the last working language list in place. Keep your edited file when updating manually.

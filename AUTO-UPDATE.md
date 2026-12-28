@@ -1,26 +1,28 @@
-# Automatic Updates
+# Automatic updates
 
-ADO Utils checks the latest stable GitHub Release when the game starts. If a newer version is available, it downloads the release package in the background. This check does not install anything or restart the game.
+ADO Utils checks the [latest stable GitHub release](https://github.com/icecnguyen/ADO-Utils/releases/latest) when the mod loads. It downloads a newer version in the background. Drafts, prereleases, and versions equal to or older than the installed version are skipped.
 
-After the download finishes, open the ADO Utils settings in Unity Mod Manager and select **Cập nhật và khởi động lại game**. ADO Utils saves its settings, installs the downloaded package, and restarts the game. Module settings and Key Viewer profiles are preserved.
+## Install an update
 
-The update package is cached under `%LOCALAPPDATA%\ADOUtils\Updates`, so it remains available if the game closes before you apply it. If checking or downloading fails, you can retry later or install the latest release manually through Unity Mod Manager.
+1. Open **ADO Utils** in Unity Mod Manager. Select **Check again** (**Kiểm tra lại**) to retry a check or **View release** (**Xem bản phát hành**) to read the release notes.
+2. Save any open level edits. When the download is ready, select **Update and restart game** (**Cập nhật và khởi động lại game**). You can keep playing and install later.
+3. ADO Utils saves its settings and starts a Windows PowerShell helper in the background. The helper checks the files and backs up the installed pair before the mod asks the game to close.
+4. Once the game exits, the helper replaces `ADOUtils.dll` and `Info.json` and attempts to restart the game with its original arguments.
+
+Downloaded files are cached per installation under `%LOCALAPPDATA%\ADOUtils\Updates`. Module settings, `Languages.json`, and Key Viewer profiles are kept separately and are not replaced.
+
+## Troubleshooting
+
+- **No update appears:** Check the installed version and make sure the newer release is stable and includes `ADOUtils.zip`. If GitHub limits requests, try again later.
+- **Preparation fails or the game stays open:** Check the status in ADO Utils. The helper needs Windows PowerShell and write access to the mod folder. It does not request administrator access. If the game never exits, the helper times out without replacing the installed files.
+- **Installation fails after exit:** The helper attempts to restore the previous files. If the game does not restart, check the installed files and reopen it manually.
+- **Manual recovery:** Close the game, download `ADOUtils.zip` from [GitHub Releases](https://github.com/icecnguyen/ADO-Utils/releases), and replace only the DLL and `Info.json` in `Mods/ADOUtils/`. Keep the settings and profile files listed in the [README](README.md#settings-and-key-viewer-profiles).
 
 ## Release package
 
-Each stable GitHub Release must include an asset named **ADOUtils.zip**. The ZIP contains exactly these two files at its top level:
+Publish a stable release with the version from `Info.json` as its tag, prefixed with `v`. For example, `0.1.3` uses `v0.1.3`. Attach `ADOUtils.zip` with these two files at the archive root:
 
 - `ADOUtils.dll`
 - `Info.json`
 
-The `Version` in `Info.json` must match the release tag. For example, version `0.1.1` uses the tag `v0.1.1`. Publish the release as stable; draft and prerelease versions are not installed by automatic updates.
-
-The updater rejects packages with missing, duplicate, damaged, or mismatched files. It verifies the downloaded archive against GitHub's SHA-256 digest when one is provided, then checks the extracted files before installation.
-
-## Installation and recovery
-
-Automatic installation currently supports Windows. The game and mod folder must be accessible to the current Windows account, and the mod folder must allow updates. The updater does not request administrator access. If the mod folder is protected, install the release manually with Unity Mod Manager.
-
-Before replacing the mod, the updater saves the previous DLL and `Info.json`. If the replacement fails, it restores the previous files and attempts to reopen the game. If the update was applied but the game did not reopen, start the game manually.
-
-Settings and Key Viewer profiles are stored separately from the release package and are not replaced during an update.
+The updater checks the download size and GitHub’s SHA-256 digest when supplied. It rejects missing or duplicate package files and checks the mod identity and version against the release. The installer checks the extracted files again before replacement.
