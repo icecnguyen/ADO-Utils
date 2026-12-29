@@ -20,7 +20,7 @@ Downloaded files are cached per installation under `%LOCALAPPDATA%\ADOUtils\Upda
 
 ## Release package
 
-Publish a stable release with the version from `Info.json` as its tag, prefixed with `v`. For example, `0.1.3` uses `v0.1.3`. Attach `ADOUtils.zip` with these two files at the archive root:
+Publish a stable release with the version from `Info.json` as its tag, prefixed with `v`. For example, `0.1.4` uses `v0.1.4`. Attach `ADOUtils.zip` with these two files at the archive root:
 
 - `ADOUtils.dll`
 - `Info.json`

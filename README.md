@@ -1,4 +1,4 @@
-# ADO Utils v0.1.3
+# ADO Utils v0.1.4
 
 ADO Utils brings 17 modules for **A Dance of Fire and Ice** into one Unity Mod Manager entry. Choose Vietnamese or English, or add a translation in JSON.
 
@@ -47,6 +47,10 @@ ADO Utils saves settings in the mod folder. When updating manually, replace only
 | `keyviewer.settings.json` | Profile names, filenames, and selected index |
 | `KeyViewerProfiles/` | One JSON file per profile |
 | `Languages.json` | Language names and translations |
+
+In **Key Viewer**, adjust **Corner radius (px)** below **Y position** to round the keys and connected outline. Each profile remembers its own value from 0 (square) to 50 px. The default is 16 px.
+
+For **Font**, enter an installed font family name or a font file path. Use `Default` to restore the standard font for key labels and counters.
 
 In **Key Viewer**, use **Export Profile** to share the selected profile. **Import Profile** adds a copy and selects it. When loading an older combined settings file, ADO Utils saves `keyviewer.settings.json.legacy.bak` before splitting the profiles. To back up all profiles, keep both the index and the profile folder.
 
